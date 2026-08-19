@@ -25,8 +25,14 @@ if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
 }
-
+//This is the default routing template www.{hostname}/{controller}/{action}/{id?}
 app.MapDefaultControllerRoute();
+
+//alternative custom routing
+//app.MapControllerRoute(
+//    name: "default",
+//    pattern: "{controller=Home}/{action=Index}/{id:int?}");
+
 //This class checks if any data exists in the DB if not it seeds the DB with initial data
 DbInitializer.Seed(app);
 
