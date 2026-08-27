@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37411.7 d17.14
+VisualStudioVersion = 17.14.37411.7
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BethanysPieShop", "BethanysPieShop\BethanysPieShop.csproj", "{57401D09-5182-495F-ACA0-62E8B5333D1A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BethanysPieShopeTests", "BethanysPieShopeTests\BethanysPieShopeTests.csproj", "{44D93F27-23F0-4A76-ACE1-BC914E7286D0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{57401D09-5182-495F-ACA0-62E8B5333D1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{57401D09-5182-495F-ACA0-62E8B5333D1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{57401D09-5182-495F-ACA0-62E8B5333D1A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{44D93F27-23F0-4A76-ACE1-BC914E7286D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44D93F27-23F0-4A76-ACE1-BC914E7286D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44D93F27-23F0-4A76-ACE1-BC914E7286D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44D93F27-23F0-4A76-ACE1-BC914E7286D0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
