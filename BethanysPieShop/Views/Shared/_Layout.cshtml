@@ -11,6 +11,7 @@
     <script src="~/lib/bootstrap/js/bootstrap.js"></script>
     <link href="~/css/site.css" rel="stylesheet" />
     <base href="/" />
+    @* <base href="~/" /> *@
 </head>
 <body>
     <div class="container">
@@ -30,17 +31,10 @@
 
                     <div class="collapse navbar-collapse" id="navbarCollapse">
                         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                            <li class="nav-item">
-                                <a asp-controller="Home" asp-action="Index" class="nav-link">Home</a>
-                            </li>
-                            @*<li class="nav-item">
-                <a asp-controller="Pie" asp-action="List" class="nav-link">Pies</a>
-            </li>*@
                             <vc:category-menu></vc:category-menu>
                             <li class="nav-item">
                                 <a asp-controller="Contact" asp-action="Index" class="nav-link">Contact</a>
                             </li>
-
                         </ul>
                         <ul class="navbar-nav mb-2 mb-lg-0">
                             <li class="nav-item">
@@ -51,7 +45,7 @@
                                 </a>
                             </li>
                         </ul>
-
+                         <partial name="_LoginPartial" />
                         <vc:shopping-cart-summary></vc:shopping-cart-summary>
                     </div>
                 </div>
@@ -59,6 +53,11 @@
         </header>
 
         @RenderBody()
+
+        <script src="_framework/blazor.web.js"></script>
+
+
+        @RenderSection("Scripts", required: false)
     </div>
 </body>
 </html>

@@ -23,11 +23,9 @@ namespace BethanysPieShop.Models
         {
             get
             {
-                return _bethanysPieShopDbContext.Pies.Include(c => c.Category).Where(p => p.IsPieOfTheWeek).ToList();
+                return _bethanysPieShopDbContext.Pies.Include(c => c.Category).Where(p => p.IsPieOfTheWeek);
             }
         }
-
-        
 
         public Pie? GetPieById(int pieId)
         {
@@ -36,7 +34,7 @@ namespace BethanysPieShop.Models
 
         public IEnumerable<Pie> SearchPies(string searchQuery)
         {
-            return _bethanysPieShopDbContext.Pies.Where(p=>p.Name.Contains(searchQuery));
+            return _bethanysPieShopDbContext.Pies.Where(p => p.Name.Contains(searchQuery));
         }
     }
 }

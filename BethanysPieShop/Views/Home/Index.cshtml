@@ -1,7 +1,6 @@
 ﻿@model HomeViewModel
 
-
-<partial name="_Carousel"/>
+<partial name="_Carousel" />
 
 <div class="text-center">
     <img src="Images/bethanys-pie-shop-logomark.png" class="logo-mark mx-auto" />
@@ -12,7 +11,7 @@
         <div class="row row-cols-1 row-cols-md-3 g-4">
             @foreach (var pie in Model.PiesOfTheWeek)
             {
-                <partial name="_PieCard" model="pie"/>
+                <partial name="_PieCard" model="pie" />
             }
         </div>
 

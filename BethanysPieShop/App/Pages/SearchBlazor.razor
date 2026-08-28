@@ -24,20 +24,7 @@ else
     <div class="p-2 grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
         @foreach (var pie in FilteredPies)
         {
-            @* <div class="col-sm-4 col-lg-4 col-md-4">
-                <div class="thumbnail">
-                <img src="@pie.ImageThumbnailUrl" alt="">
-                <div class="caption">
-                <h3 class="pull-right">@pie.Price.ToString("c")</h3>
-                <h3>
-                <a href="/pie/details/@pie.PieId">@pie.Name</a>
-                </h3>
-                <p>@pie.ShortDescription</p>
-                </div>
-
-                </div>
-                </div>*@
-            <PieCard Pie=@pie></PieCard>
+                   <PieCard Pie=@pie></PieCard>
         }
     </div>
 }

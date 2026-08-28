@@ -1,64 +1,74 @@
 using BethanysPieShop.App;
 using BethanysPieShop.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("BethanysPieShopDbContextConnection") ?? throw new InvalidOperationException("Connection string 'BethanysPieShopDbContextConnection' not found.");
 
-builder.Services.AddScoped<IPieRepository, PieRepository>();
+builder.Services.AddDbContext<BethanysPieShopDbContext>(options =>
+    options.UseSqlServer(connectionString));;
+
+builder.Services.AddDefaultIdentity<IdentityUser>()
+    .AddEntityFrameworkStores<BethanysPieShopDbContext>();
+
+builder.Services.AddControllersWithViews();
+
+//builder.Services.AddScoped<ICategoryRepository, MockCategoryRepository>();
+//builder.Services.AddScoped<IPieRepository, MockPieRepository>();
+
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IPieRepository, PieRepository>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 
+
 builder.Services.AddScoped<IShoppingCart, ShoppingCart>(sp => ShoppingCart.GetCart(sp));
-builder.Services.AddSession();
+builder.Services.AddSession(); 
 builder.Services.AddHttpContextAccessor();
 
-//builder.Services.AddScoped<IPieRepository, MockPieRepository>();
-//builder.Services.AddScoped<ICategoryRepository, MockCategoryRepository>();
-builder.Services.AddControllersWithViews()
-    .AddJsonOptions(options => 
-                    {options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
-                    });
-
 builder.Services.AddRazorPages();
-builder.Services.AddRazorComponents().AddInteractiveServerComponents(); //Add Blazor Server for server sude rendering
+//builder.Services.AddServerSideBlazor();
+builder.Services.AddRazorComponents()
+    .AddInteractiveServerComponents();
 
-
-builder.Services.AddDbContext<BethanysPieShopDbContext>(options => { 
+builder.Services.AddDbContext<BethanysPieShopDbContext>(options => {
     options.UseSqlServer(
-        builder.Configuration["ConnectionStrings:BethanysPieShopDbContextConnection"]); 
+        builder.Configuration["ConnectionStrings:BethanysPieShopDbContextConnection"]);
 });
 
-//builder.Services.AddControllers(); use for APi but the Add controllersWithViews covers this
-
-
+//builder.Services.AddDefaultIdentity<IdentityUser>()
+//.AddEntityFrameworkStores<BethanysPieShopDbContext>();
 
 var app = builder.Build();
 
 //app.MapGet("/", () => "Hello World!");
-app.UseStaticFiles();
-app.UseSession();
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
 }
-//This is the default routing template www.{hostname}/{controller}/{action}/{id?}
+
+app.UseStaticFiles();
+app.UseSession();
+
+app.UseAuthentication();
+app.UseAuthorization();
 //app.MapDefaultControllerRoute();
 
-//alternative custom routing
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id:int?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.UseAntiforgery();
+//app.MapBlazorHub();
 
-app.MapRazorPages();//middleware
+app.MapRazorPages();
 
-app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
+app.MapRazorComponents<App>()
+    .AddInteractiveServerRenderMode();
 
-//app.MapControllers();
+//app.MapFallbackToPage("/app/{*catchall}", "/App/Index");
+//app.MapBlazorHub();
 
-//This class checks if any data exists in the DB if not it seeds the DB with initial data
 DbInitializer.Seed(app);
 
 app.Run();

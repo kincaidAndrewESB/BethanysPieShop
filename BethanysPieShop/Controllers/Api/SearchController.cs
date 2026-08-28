@@ -1,4 +1,5 @@
 ﻿using BethanysPieShop.Models;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BethanysPieShop.Controllers.Api
@@ -14,13 +15,11 @@ namespace BethanysPieShop.Controllers.Api
             _pieRepository = pieRepository;
         }
 
+
         [HttpGet]
         public IActionResult GetAll()
         {
             var allPies = _pieRepository.AllPies;
-
-
-
             return Ok(allPies);
         }
 
@@ -28,13 +27,13 @@ namespace BethanysPieShop.Controllers.Api
         public IActionResult GetById(int id)
         {
             if (!_pieRepository.AllPies.Any(p => p.PieId == id))
-                return Ok(null);
-
-            return Ok(_pieRepository.AllPies.Where(P => P.PieId == id));
+                return NotFound();
+            //return new JsonResult(_pieRepository.AllPies.Where(p =>p.PieId == id);
+            return Ok(_pieRepository.AllPies.Where(p => p.PieId == id));
         }
 
         [HttpPost]
-        public IActionResult SearchPies([FromBody]string searchQuery)
+        public IActionResult SearchPies([FromBody] string searchQuery)
         {
             IEnumerable<Pie> pies = new List<Pie>();
 
@@ -44,5 +43,7 @@ namespace BethanysPieShop.Controllers.Api
             }
             return new JsonResult(pies);
         }
+
+
     }
 }
